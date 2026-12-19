@@ -20,8 +20,8 @@ export const site = {
   } satisfies Localized,
 
   tagline: {
-    en: 'ISTQB-certified test engineer with 5+ years across manual and automation testing — API, UI and database layers, from requirement analysis through production monitoring.',
-    tr: 'ISTQB sertifikalı test mühendisiyim. 5+ yıldır manuel ve otomasyon testleri yapıyorum — API, arayüz ve veritabanı katmanlarında, gereksinim analizinden canlı ortam izlemeye kadar.',
+    en: 'ISTQB Advanced Level Test Automation Engineer (CTAL-TAE) with 5+ years across manual and automation testing — API, UI and database layers, from requirement analysis through production monitoring.',
+    tr: 'ISTQB Advanced Level Test Automation Engineering (CTAL-TAE) sertifikalı test mühendisiyim. 5+ yıldır manuel ve otomasyon testleri yapıyorum — API, arayüz ve veritabanı katmanlarında, gereksinim analizinden canlı ortam izlemeye kadar.',
   } satisfies Localized,
 
   location: {
@@ -34,8 +34,8 @@ export const site = {
 
   /** Meta description, ~155 characters. */
   description: {
-    en: 'Görkem Turhan — QA Automation Engineer and SDET with 5+ years in manual and automation testing across API, UI and database layers. Playwright, Selenium, Java, TypeScript, ISTQB certified.',
-    tr: 'Görkem Turhan — QA Otomasyon Mühendisi ve SDET. API, arayüz ve veritabanı katmanlarında 5+ yıllık manuel ve otomasyon test deneyimi. Playwright, Selenium, Java, TypeScript, ISTQB sertifikalı.',
+    en: 'Görkem Turhan — QA Automation Engineer and SDET with 5+ years in manual and automation testing across API, UI and database layers. Playwright, Selenium, Java, TypeScript, ISTQB CTAL-TAE certified.',
+    tr: 'Görkem Turhan — QA Otomasyon Mühendisi ve SDET. API, arayüz ve veritabanı katmanlarında 5+ yıllık manuel ve otomasyon test deneyimi. Playwright, Selenium, Java, TypeScript, ISTQB CTAL-TAE sertifikalı.',
   } satisfies Localized,
 
   keywords: {
@@ -50,6 +50,8 @@ export const site = {
       'API Testing',
       'REST Assured',
       'ISTQB',
+      'ISTQB CTAL-TAE',
+      'Test Automation Engineering',
       'Görkem Turhan',
     ],
     tr: [
@@ -63,6 +65,7 @@ export const site = {
       'Java',
       'API testi',
       'ISTQB',
+      'ISTQB CTAL-TAE',
       'Görkem Turhan',
     ],
   } satisfies Localized<string[]>,
@@ -83,6 +86,33 @@ export const site = {
   /** Flip to true to show the "Available for work" pill in the header. */
   availableForWork: false,
 } as const;
+
+export interface Certification {
+  /** Official name — not translated, the same as on the certificate. */
+  name: string;
+  issuer: string;
+  issuerUrl: string;
+  /** ISO date the certificate was issued; omit if unknown. */
+  issued?: string;
+}
+
+/**
+ * Professional certifications, most senior first. Emitted as `hasCredential`
+ * in the JSON-LD; the quick-facts card in about.ts has the readable version.
+ */
+export const certifications: Certification[] = [
+  {
+    name: 'ISTQB Certified Tester Advanced Level – Test Automation Engineering (CTAL-TAE)',
+    issuer: 'Turkish Testing Board (ISTQB)',
+    issuerUrl: 'https://www.turkishtestingboard.org',
+    issued: '2026-12-10',
+  },
+  {
+    name: 'ISTQB Certified Tester Foundation Level (CTFL)',
+    issuer: 'ISTQB',
+    issuerUrl: 'https://www.istqb.org',
+  },
+];
 
 export interface SocialLink {
   /** Short label shown on buttons and contact cards. */

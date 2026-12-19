@@ -80,8 +80,11 @@ export const facts: Fact[] = [
     value: { en: '5+ years in software testing', tr: 'Yazılım testinde 5+ yıl' },
   },
   {
-    label: { en: 'Certified', tr: 'Sertifika' },
-    value: { en: 'ISTQB Foundation Level', tr: 'ISTQB Foundation Level' },
+    label: { en: 'Certified', tr: 'Sertifikalar' },
+    value: {
+      en: 'ISTQB Advanced Level Test Automation Engineering (CTAL-TAE) · ISTQB Foundation Level',
+      tr: 'ISTQB Advanced Level Test Automation Engineering (CTAL-TAE) · ISTQB Foundation Level',
+    },
   },
   {
     label: { en: 'Core stack', tr: 'Ana teknolojiler' },
